@@ -1548,7 +1548,7 @@ const archiveManifest = JSON.parse(
   new TextDecoder().decode(archiveEntries.find((entry) => entry.name === 'manifest.json')?.data),
 ) as { format: string; assets: string[]; schemaVersion: number };
 assert.equal(archiveManifest.format, 'markdown-studio-archive');
-assert.equal(archiveManifest.schemaVersion, 2, 'archive manifest records the schema version');
+assert.equal(archiveManifest.schemaVersion, 3, 'archive manifest records the schema version');
 assert.ok(archiveManifest.assets.includes('0123456789abcdef01234567.png'));
 const zipBackup = new window.File([await (lastDownloadBlob as Blob).arrayBuffer()], 'library.zip', {
   type: 'application/zip',
@@ -2678,7 +2678,7 @@ console.log('ok - corrupt library storage recovers from the last-good backup');
 for (const withBackup of [false, true]) {
   window.localStorage.clear();
   const future = JSON.stringify({
-    schemaVersion: 3,
+    schemaVersion: 4,
     activeId: 'future',
     docs: [{ id: 'future', markdown: '# Keep my future data' }],
   });

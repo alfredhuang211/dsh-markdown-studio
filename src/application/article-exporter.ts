@@ -6,10 +6,10 @@ import { slugify } from '../domain/article';
 import { findCustomTheme, isCustomThemeId, mergeCustomThemes } from '../domain/custom-themes';
 import { assetFilesInMarkdown, portableizeAssetUrls } from '../domain/images';
 import type { MermaidCacheEntry } from '../domain/mermaid';
-import { extractMermaidBlocks } from './use-mermaid-assets';
 import { parseThemePatch } from '../domain/settings';
-import { mermaidCacheKey, mermaidThemeFor, type MermaidTheme, type ThemeSettings } from '../themes';
+import { type MermaidTheme, mermaidCacheKey, mermaidThemeFor, type ThemeSettings } from '../themes';
 import type { MathAssetsApi } from './use-math-assets';
+import { extractMermaidBlocks } from './use-mermaid-assets';
 
 type Notify = (text: string, tone?: 'success' | 'error' | 'info') => void;
 
@@ -65,6 +65,7 @@ export function createArticleExporter(options: ArticleExportOptions): ArticleExp
       settings: {
         theme: settings.theme,
         codeTheme: settings.codeTheme,
+        headingPattern: settings.headingPattern,
         accent: settings.accent,
         fontSize: settings.fontSize,
         lineHeight: settings.lineHeight,

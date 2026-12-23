@@ -957,6 +957,7 @@ export function createClientPlugin(
         patch.fontSize !== undefined ||
         patch.lineHeight !== undefined ||
         patch.codeTheme !== undefined ||
+        patch.headingPattern !== undefined ||
         patch.customThemes !== undefined
       ) {
         scrollSync.capturePreviewRatio();

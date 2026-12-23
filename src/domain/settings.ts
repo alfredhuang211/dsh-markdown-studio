@@ -1,4 +1,5 @@
 import { CODE_THEMES } from '../code-themes';
+import { isHeadingPatternId } from '../theme-system/heading-patterns';
 import * as themes from '../themes';
 import { type CustomTheme, extractCustomThemePreview, findCustomTheme, sanitizeCustomThemes } from './custom-themes';
 
@@ -62,6 +63,7 @@ export function sanitizeSettings(input: unknown): themes.ThemeSettings {
   if (typeof source.codeTheme === 'string' && CODE_THEMES.some((item) => item.id === source.codeTheme)) {
     base.codeTheme = source.codeTheme;
   }
+  if (isHeadingPatternId(source.headingPattern)) base.headingPattern = source.headingPattern;
   applyBooleanFlags(base, source);
   return base;
 }
@@ -93,6 +95,7 @@ export function parseThemePatch(input: unknown): Partial<themes.ThemeSettings> |
   if (typeof sourceValue.lineHeight === 'number' && Number.isFinite(sourceValue.lineHeight)) {
     patch.lineHeight = clamp(sourceValue.lineHeight, 1.4, 2.4);
   }
+  if (isHeadingPatternId(sourceValue.headingPattern)) patch.headingPattern = sourceValue.headingPattern;
   applyBooleanFlags(patch, sourceValue);
   return Object.keys(patch).length ? patch : null;
 }

@@ -4,9 +4,9 @@
  * Increasing a version means old readers may not open the file. Add a
  * migration test fixture and document the change before bumping.
  */
-export const LIBRARY_SCHEMA_VERSION = 2;
-export const BACKUP_SCHEMA_VERSION = 2;
-export const ARCHIVE_SCHEMA_VERSION = 2;
+export const LIBRARY_SCHEMA_VERSION = 3;
+export const BACKUP_SCHEMA_VERSION = 3;
+export const ARCHIVE_SCHEMA_VERSION = 3;
 
 function parseIntegerVersion(value: unknown): number | null {
   if (typeof value === 'number') return Number.isInteger(value) ? value : null;

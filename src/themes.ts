@@ -18,6 +18,7 @@ import {
 import { type CustomTheme, extractCustomThemePreview, findCustomTheme, isCustomThemeId } from './domain/custom-themes';
 import { mix, rgba } from './theme-system/color';
 import { composeRecipe, type Recipe, recipePalette } from './theme-system/compose';
+import { getHeadingPatternCss, type HeadingPatternId } from './theme-system/heading-patterns';
 import { RECIPES } from './theme-system/recipes';
 import { RHYTHMS } from './theme-system/rhythm';
 
@@ -26,6 +27,7 @@ export type { CustomTheme };
 export interface ThemeSettings {
   theme: string;
   codeTheme: string;
+  headingPattern: HeadingPatternId;
   accent: string;
   fontSize: number;
   lineHeight: number;
@@ -64,6 +66,7 @@ export function isBuiltinThemeId(themeId: string): boolean {
 export const DEFAULT_SETTINGS: ThemeSettings = {
   theme: 'classic',
   codeTheme: 'theme',
+  headingPattern: 'none',
   accent: '#3d57e6',
   fontSize: 16,
   lineHeight: 1.75,
@@ -696,6 +699,7 @@ export function buildCss(settings: ThemeSettings): string {
       '\n/* user styles */\n' +
       (settings.allowExternalCssResources ? stripCssComments(userCss) : stripExternalCssUrls(userCss));
   }
+  css += '\n' + getHeadingPatternCss(settings.headingPattern);
   // Apply independent code theme overrides after custom theme CSS so selecting a code theme works on custom themes too.
   const codeCss = codeThemeCss(settings.codeTheme);
   if (codeCss) css += '\n' + codeCss;

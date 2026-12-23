@@ -4,12 +4,14 @@
 
 | 数据 | 存储 | 当前版本 | 向后兼容 |
 | --- | --- | --- | --- |
-| 文章库 | `dsh.markdown-studio.library.v2` localStorage | `schemaVersion: 2` | 没有 schemaVersion 的 v2 数据按 v2 读取 |
-| last-good 文章库 | `...backup.v2` localStorage | `schemaVersion: 2` | 与文章库相同 |
-| 文章库 JSON 备份 | 下载的 `library.json` | format 1 + `schemaVersion: 2` | 没有 schemaVersion 的备份按 schema 1 读取 |
-| 完整文章库归档 | `library.json` + `manifest.json` | archive 1 + `schemaVersion: 2` | 没有 schemaVersion 的 manifest 可以接受 |
+| 文章库 | `dsh.markdown-studio.library.v2` localStorage | `schemaVersion: 3` | 没有 schemaVersion 的 v2 数据按 v2 读取 |
+| last-good 文章库 | `...backup.v2` localStorage | `schemaVersion: 3` | 与文章库相同 |
+| 文章库 JSON 备份 | 下载的 `library.json` | format 1 + `schemaVersion: 3` | 没有 schemaVersion 的备份按 schema 1 读取 |
+| 完整文章库归档 | `library.json` + `manifest.json` | archive 1 + `schemaVersion: 3` | 没有 schemaVersion 的 manifest 可以接受 |
 | 工作区文件句柄 | IndexedDB `mdstudio-files` | store v1 | 句柄是浏览器不透明值 |
 | 本地图片 | `$DSH_HOME/storages/dsh-markdown-studio/assets/` + `assets.json` | service v5 | 内容寻址文件 |
+
+版本 3 新增逐文章 `headingPattern`；版本 1/2 缺少该字段时使用 `none`。版本 2 的旧工作台不能读取保存后的版本 3 文章库；切换版本前请先导出备份。
 
 ## 规则
 

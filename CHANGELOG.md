@@ -2,6 +2,10 @@
 
 All notable changes to `dsh-markdown-studio` are documented in this file.
 
+## Local customization
+
+- Add article-level heading pattern presets. Library, backup and archive schema version 3 adds `headingPattern`; older data defaults to `none`, and earlier builds cannot open schema 3 data.
+
 ## [0.1.25] - 2026-12-05
 
 ### Added

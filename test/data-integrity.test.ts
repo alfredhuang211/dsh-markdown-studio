@@ -58,7 +58,7 @@ assert.equal(failed.getActive().markdown, 'unsaved edits', 'quota failure retain
 
 for (const withBackup of [false, true]) {
   window.localStorage.clear();
-  const future = JSON.stringify({ schemaVersion: 3, ...library });
+  const future = JSON.stringify({ schemaVersion: 4, ...library });
   window.localStorage.setItem(LIBRARY_KEY_V2, future);
   if (withBackup) window.localStorage.setItem(LIBRARY_BACKUP_KEY, JSON.stringify({ schemaVersion: 2, ...library }));
   assert.throws(

@@ -14,6 +14,12 @@ import type { UiKit } from './ui-kit';
 
 const FONT_SIZE_PRESETS = [14, 15, 16, 17, 18, 19, 20] as const;
 const LINE_HEIGHT_PRESETS = [1.6, 1.75, 1.85, 2.0] as const;
+const HEADING_PATTERNS = [
+  { id: 'none', label: 'drawer.headingPattern.none' },
+  { id: 'flags', label: 'drawer.headingPattern.flags' },
+  { id: 'track', label: 'drawer.headingPattern.track' },
+  { id: 'medal', label: 'drawer.headingPattern.medal' },
+] as const;
 
 function clampLineHeight(value: number): number {
   return Math.round(Math.min(2.4, Math.max(1.4, value)) * 100) / 100;
@@ -93,6 +99,35 @@ function renderTypographyControls(props: SettingsDrawerProps): ReactNode {
           },
         });
       }),
+    ),
+    h(
+      'div',
+      { className: 'mdstudio-control-group' },
+      h(
+        'div',
+        { className: 'mdstudio-row' },
+        h('span', { className: 'mdstudio-row-label' }, t('drawer.headingPattern')),
+      ),
+      h(
+        'div',
+        { className: 'mdstudio-capsule-track', role: 'group', 'aria-label': t('drawer.headingPattern') },
+        HEADING_PATTERNS.map(function (pattern) {
+          const active = (settings.headingPattern || 'none') === pattern.id;
+          return h(
+            'button',
+            {
+              type: 'button',
+              key: pattern.id,
+              className: 'mdstudio-capsule-seg' + (active ? ' is-active' : ''),
+              'aria-pressed': active,
+              onClick: function () {
+                props.themeActions.onSettings({ headingPattern: pattern.id });
+              },
+            },
+            t(pattern.label),
+          );
+        }),
+      ),
     ),
     h(
       'div',

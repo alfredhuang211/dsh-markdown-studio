@@ -27,6 +27,23 @@ const forbidden = [
   ],
 ] as const;
 
+for (const theme of THEMES) {
+  for (const headingPattern of ['flags', 'track', 'medal'] as const) {
+    const settings = { ...DEFAULT_SETTINGS, theme: theme.id, accent: theme.defaultAccent, headingPattern };
+    const output = renderArticle('## 第一节\n\n正文\n\n## 第二节', settings, {
+      forCopy: true,
+      forPreview: false,
+      footnotesTitle: '脚注',
+    });
+    assert.deepEqual(inspectWechatHtml(output.html), [], `${theme.id}/${headingPattern} passes copy lint`);
+    const parsed = new JSDOM(output.html).window.document;
+    const headings = parsed.querySelectorAll('h2');
+    assert.match(headings[0].textContent || '', /01.*第一节/);
+    assert.match(headings[1].textContent || '', /02.*第二节/);
+    assert.doesNotMatch(output.html, /::before|::after|<style/i);
+  }
+}
+
 const BLOCK_TAGS_IN_SPAN = 'div,p,section,blockquote,pre,table,ul,ol,h1,h2,h3,h4,h5,h6,hr';
 
 for (const theme of THEMES) {

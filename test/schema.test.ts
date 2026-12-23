@@ -9,6 +9,7 @@ import {
   readSchemaVersion,
   supportedSchemaVersion,
 } from '../src/domain/schema';
+import { parseThemePatch, sanitizeSettings } from '../src/domain/settings';
 import { DEFAULT_SETTINGS } from '../src/themes';
 
 assert.equal(readSchemaVersion(undefined, 1), 1);
@@ -29,6 +30,14 @@ const library: LibraryState = {
 const backup = createLibraryBackup(library);
 assert.equal(backup.schemaVersion, BACKUP_SCHEMA_VERSION);
 assert.ok(parseLibraryBackup(JSON.parse(JSON.stringify(backup))));
+const oldV2 = JSON.parse(JSON.stringify(backup));
+oldV2.schemaVersion = 2;
+delete oldV2.docs[0].settings.headingPattern;
+const migrated = parseLibraryBackup(oldV2);
+assert.equal(migrated?.docs[0].settings.headingPattern, 'none');
+assert.equal(sanitizeSettings({ headingPattern: 'flags' }).headingPattern, 'flags');
+assert.equal(sanitizeSettings({ headingPattern: 'unknown' }).headingPattern, 'none');
+assert.equal(parseThemePatch({ headingPattern: 'medal' })?.headingPattern, 'medal');
 const legacy = { ...JSON.parse(JSON.stringify(backup)), schemaVersion: undefined };
 assert.ok(parseLibraryBackup(legacy), 'backups without schemaVersion remain importable');
 const future = { ...JSON.parse(JSON.stringify(backup)), schemaVersion: BACKUP_SCHEMA_VERSION + 1 };

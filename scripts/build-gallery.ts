@@ -70,6 +70,7 @@ const themePayloads = THEMES.map((theme) => {
   const baseSettings: ThemeSettings = {
     theme: theme.id,
     codeTheme: 'theme',
+    headingPattern: 'none',
     accent: theme.defaultAccent,
     fontSize: 16,
     lineHeight: theme.defaultLineHeight,
